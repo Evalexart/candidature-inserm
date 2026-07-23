@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Page de motivation – Anaïs Mattle – Inserm</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .theme-light {
+        --bg: #f7f8fb;
+        --page-overlay: linear-gradient(
+          180deg,
+          rgba(247, 248, 251, 0.42),
+          rgba(247, 248, 251, 0.52)
+        );
+        --surface: #ffffff;
+        --texte: #2c2c2c;
+        --gris: #666666;
+        --bordeaux: #7b2d5a;
+        --border: #e8d0dc;
+        --hover: #f7eff4;
+      }
+      .theme-dark {
+        --bg: #0c1220;
+        --page-overlay: linear-gradient(
+          180deg,
+          rgba(10, 16, 28, 0.74),
+          rgba(10, 16, 28, 0.8)
+        );
+        --surface: #251820;
+        --texte: #ede0e8;
+        --gris: #a890a0;
+        --bordeaux: #c46fa0;
+        --border: #3d2535;
+        --hover: #2a1a22;
+      }
+
+      html {
+        background: var(--bg);
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--texte);
+        min-height: 100vh;
+        padding-bottom: 56px;
+        background: var(--bg);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--page-overlay),
+          url("../assets/background.webp") center/cover no-repeat,
+          var(--bg);
+        pointer-events: none;
+      }
+
+      /* ── BANDEAU ── */
+      .bandeau {
+        background: color-mix(in srgb, var(--surface) 32%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 9px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .bandeau-text {
+        font-size: 0.78rem;
+        color: var(--gris);
+        line-height: 1.4;
+      }
+      .bandeau-btn {
+        background-color: var(--bordeaux);
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 14px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .bandeau-btn:hover {
+        opacity: 0.88;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: color-mix(in srgb, var(--surface) 32%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 3px solid var(--bordeaux);
+        padding: 44px 40px 36px;
+      }
+
+      .header-inner {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .header-photo {
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
+        align-self: center;
+      }
+      .header-photo img {
+        width: 90px;
+        height: 90px;
+      }
+
+      .header-name h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        line-height: 1.1;
+      }
+      .header-name h1 .prenom {
+        color: var(--bordeaux);
+      }
+      .header-name h1 .nom {
+        color: var(--texte);
+      }
+
+      .header-candidature {
+        text-align: right;
+      }
+      .header-candidature .label {
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        color: var(--bordeaux);
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .header-candidature .detail {
+        font-size: 0.88rem;
+        color: var(--gris);
+        line-height: 1.75;
+      }
+
+      /* ── INTRO ── */
+      .intro {
+        max-width: 700px;
+        margin: 40px auto 0;
+        padding: 0 24px;
+      }
+      .intro p {
+        font-size: 0.96rem;
+        line-height: 1.82;
+        color: var(--texte);
+        text-align: justify;
+      }
+
+      /* ── PULL QUOTE ── */
+      .pull {
+        max-width: 580px;
+        margin: 36px auto;
+        padding: 0 24px;
+        text-align: center;
+        font-size: 1.05rem;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--bordeaux);
+        line-height: 1.65;
+      }
+      .pull::before,
+      .pull::after {
+        content: "";
+        display: block;
+        height: 1px;
+        background-color: var(--border);
+        margin: 14px auto;
+        width: 50%;
+      }
+
+      /* ── ACCORDÉONS ── */
+      .accordion-section {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .accordion-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        color: var(--bordeaux);
+        text-transform: uppercase;
+        font-weight: 700;
+        margin: 36px 0 10px;
+      }
+
+      details {
+        background: color-mix(in srgb, var(--surface) 32%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-left: 3px solid var(--border);
+        margin-bottom: 6px;
+      }
+      details[open] {
+        border-left-color: var(--bordeaux);
+      }
+
+      summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.93rem;
+        color: var(--texte);
+        background: transparent;
+        list-style: none;
+        user-select: none;
+        gap: 12px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "+";
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: var(--bordeaux);
+        flex-shrink: 0;
+        transition: transform 0.25s;
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      summary:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .detail-body {
+        padding: 4px 18px 18px;
+        font-size: 0.91rem;
+        line-height: 1.8;
+        color: var(--texte);
+        background: transparent;
+        text-align: justify;
+      }
+      .detail-body p + p {
+        margin-top: 10px;
+      }
+
+      /* ── CARTE CONTACT ── */
+      .contact-card {
+        max-width: 700px;
+        margin: 48px auto 0;
+        padding: 0 24px;
+      }
+      .contact-card-inner {
+        background: color-mix(in srgb, var(--surface) 32%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 2px solid var(--bordeaux);
+        padding: 22px 24px;
+      }
+      .contact-sign {
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        color: var(--texte);
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 24px;
+        margin-bottom: 16px;
+      }
+      .contact-item {
+        font-size: 0.84rem;
+        color: var(--gris);
+        line-height: 1.6;
+        display: grid;
+        grid-template-columns: 1.8rem 1fr;
+        align-items: center;
+        column-gap: 0.35rem;
+      }
+
+      .contact-icon {
+        width: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        font-size: 1rem;
+      }
+      .contact-item a {
+        color: var(--bordeaux);
+        text-decoration: none;
+      }
+      .school-blocks {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .school-block {
+        flex: 1 1 220px;
+        background: color-mix(in srgb, var(--surface) 45%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 0.84rem;
+        color: var(--gris);
+        line-height: 1.7;
+      }
+      .school-block .school-name {
+        display: block;
+        font-weight: 700;
+        color: var(--texte);
+        margin-bottom: 4px;
+      }
+      .school-block a {
+        color: var(--bordeaux);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .school-block a:hover {
+        text-decoration: underline;
+      }
+      .contact-github {
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--gris);
+      }
+      .contact-github a {
+        color: var(--bordeaux);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .contact-github a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 560px) {
+        header {
+          padding: 28px 20px 24px;
+        }
+        .header-inner {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 16px;
+        }
+        .header-name h1 {
+          font-size: 1.6rem;
+        }
+        .header-candidature {
+          text-align: center;
+        }
+        .intro,
+        .accordion-section,
+        .contact-card {
+          padding: 0 16px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .school-blocks {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .school-block {
+          flex: 1 1 auto;
+        }
+        .bandeau {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body class="theme-dark">
+    <!-- ═══════════════════════════════════════════════════════
+        ENTRÉE INSERM — DOSSIER DE RECHERCHE
+        ═══════════════════════════════════════════════════════ -->
+
+    <div
+      id="pack-overlay"
+      role="button"
+      tabindex="0"
+      aria-label="Ouvrir la page de motivation"
+    >
+      <div class="pack-entry">
+        <h2>Dans mon dossier pour rejoindre l'Inserm</h2>
+        <img
+          src="intro.webp"
+          alt="Dossier de recherche illustrant les domaines que je souhaite mobiliser au sein de l’Inserm : support, infrastructure, développement, automatisation et documentation"
+        />
+        <p>Cliquez pour ouvrir la page</p>
+      </div>
+    </div>
+
+    <style>
+      #pack-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        cursor: pointer;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 255, 255, 0.1),
+            transparent 52%
+          ),
+          var(--page-overlay),
+          url("../assets/background.webp") center/cover no-repeat,
+          var(--bg);
+        transition:
+          opacity 0.75s ease,
+          visibility 0.75s ease;
+      }
+
+      #pack-overlay.pack-open {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .pack-entry {
+        width: min(92vw, 920px);
+        text-align: center;
+        transform: translateY(0) scale(1);
+        transition: transform 0.75s ease;
+      }
+
+      #pack-overlay.pack-open .pack-entry {
+        transform: translateY(-10px) scale(1.035);
+      }
+
+      .pack-entry h2 {
+        margin-bottom: 14px;
+        color: var(--texte);
+        font-size: clamp(1.35rem, 3vw, 2.2rem);
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+      }
+
+      .pack-entry img {
+        display: block;
+        width: min(88vw, 820px);
+        max-height: 68vh;
+        object-fit: contain;
+        margin: 0 auto;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35))
+          drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+        animation: pack-float 6s ease-in-out infinite;
+        transition: filter 0.4s ease;
+        will-change: transform, filter;
+      }
+
+      .pack-entry img:hover {
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35))
+          drop-shadow(0 0 18px rgba(255, 255, 255, 0.26))
+          drop-shadow(0 0 34px rgba(196, 111, 160, 0.18));
+      }
+
+      @keyframes pack-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .pack-entry p {
+        margin-top: 14px;
+        color: var(--bordeaux);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      #pack-overlay:focus-visible {
+        outline: 3px solid var(--bordeaux);
+        outline-offset: -8px;
+      }
+
+      @media (max-width: 560px) {
+        #pack-overlay {
+          padding: 16px;
+        }
+        .pack-entry img {
+          max-height: 60vh;
+        }
+        .pack-entry p {
+          font-size: 0.78rem;
+        }
+      }
+
+      @media (max-height: 520px) and (orientation: landscape) {
+        .pack-entry {
+          width: min(94vw, 760px);
+        }
+        .pack-entry h2 {
+          margin-bottom: 6px;
+          font-size: 1.15rem;
+        }
+        .pack-entry img {
+          max-height: 66vh;
+        }
+        .pack-entry p {
+          margin-top: 6px;
+          font-size: 0.72rem;
+        }
+      }
+    </style>
+
+    <script>
+      const packOverlay = document.getElementById("pack-overlay");
+
+      function openPackPage() {
+        packOverlay.classList.add("pack-open");
+        setTimeout(() => {
+          packOverlay.style.display = "none";
+        }, 800);
+      }
+
+      packOverlay.addEventListener("click", openPackPage);
+      packOverlay.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPackPage();
+        }
+      });
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════
+        FIN DE L'ENTRÉE INSERM
+        ═══════════════════════════════════════════════════════ -->
+    <!-- ── BANDEAU ── -->
+    <div class="bandeau">
+      <span class="bandeau-text"
+        >Certains navigateurs forcent leurs propres couleurs et peuvent ignorer
+        celles de la page. Si le rendu vous semble incorrect, n'hésitez pas à
+        basculer entre les deux thèmes.</span
+      >
+      <button class="bandeau-btn" id="themeBtn">🌙 Thème sombre</button>
+    </div>
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="header-inner">
+        <div class="header-name">
+          <h1>
+            <span class="prenom">ANAÏS</span><br /><span class="nom"
+              >MATTLE</span
+            >
+          </h1>
+        </div>
+        <div class="header-photo">
+          <img src="../assets/photo.webp" alt="Anaïs Mattle" />
+        </div>
+        <div class="header-candidature">
+          <div class="label">Page de motivation</div>
+          <div class="detail">
+            Alternance BTS SIO – Support informatique<br />
+            Support utilisateurs · Infrastructure · Automatisation · Documentation<br />
+            Inserm – Institut national de la santé et de la recherche médicale
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── INTRO ── -->
+    <div class="intro">
+      <p>
+        Mon parcours vers l'informatique est autodidacte, construit au fil de
+        projets personnels et communautaires plutôt que dans un cursus
+        classique. Cette candidature répond à votre offre en alternance, dans
+        le cadre d'un BTS SIO à la rentrée 2026 : une occasion de confronter
+        cette pratique à un environnement professionnel mêlant support,
+        infrastructure, automatisation, développement et documentation.
+        L'Inserm m'attire aussi par son domaine d'activité : je m'intéresse
+        depuis longtemps à la science et à la recherche, notamment à travers
+        la vulgarisation scientifique, et je serais particulièrement
+        enthousiaste à l'idée de contribuer au fonctionnement quotidien d'un
+        organisme dont la mission me parle réellement.
+      </p>
+    </div>
+
+    <div class="pull">
+      « Un bon outil permet aux autres de se concentrer sur leur véritable métier. »
+    </div>
+
+    <!-- ── ACCORDÉONS ── -->
+    <div class="accordion-section">
+      <p class="accordion-label">Parcours &amp; expériences</p>
+
+      <details>
+        <summary>Pourquoi une reconversion vers le numérique</summary>
+        <div class="detail-body">
+          <p>
+            Je n'ai pas suivi un cursus classique vers l'informatique — j'y
+            suis arrivée par la pratique. Le concours de chant en ligne que
+            j'organisais reposait sur des mécaniques de jeu de rôle textuel
+            qu'aucun tableur ne pouvait suivre en temps réel : construire un
+            bot pour ça a été mon premier vrai projet, pas un exercice. Ce
+            n'est pas ce projet seul qui a décidé de mon orientation, mais
+            l'accumulation de projets similaires par la suite, le fait que des
+            personnes du milieu informatique m'aient demandé à plusieurs
+            reprises pourquoi je n'en faisais pas mon métier, puis un bilan de
+            compétences qui a confirmé cette direction. C'est ce qui m'amène
+            aujourd'hui à formaliser ce parcours avec un BTS SIO en
+            alternance.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ce que j'ai déjà pratiqué</summary>
+        <div class="detail-body">
+          <p>
+            Depuis, j'ai construit et fait évoluer plusieurs projets. Deux
+            bots Discord distincts, en Python et SQL, en séparant
+            environnement de test et production pour vérifier avant de
+            déployer. Du test fonctionnel, à travers les bêta-tests du jeu
+            Sky: Children of the Light — suivre un parcours utilisateur,
+            repérer ce qui casse, écrire un retour structuré. Des
+            automatisations en Google Apps Script pour remplacer un suivi
+            tenu à la main. Un site personnel en Astro pour présenter mes
+            candidatures — encore en chantier, sa mise en ligne est mise de
+            côté le temps de trouver une alternance. Et aujourd'hui, une
+            infrastructure Oracle Cloud avec plusieurs VM connectées en
+            réseau privé, où je sépare les environnements par bonne
+            pratique.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Le support et la documentation, un réflexe déjà là</summary>
+        <div class="detail-body">
+          <p>
+            Sur mes différents projets communautaires, j'ai dû m'adapter en
+            continu aux besoins et aux retours des utilisateurs, et
+            accompagner ceux qui utilisaient les outils que je créais. Je
+            recevais régulièrement des tickets de membres — parfois de vrais
+            bugs, parfois des erreurs d'utilisation, parfois des demandes
+            d'évolution — et je devais qualifier chaque signalement avant d'y
+            répondre. J'ai aussi formé une petite équipe de bénévoles aux
+            commandes d'un bot qu'ils devaient ensuite expliquer eux-mêmes
+            aux participants, et rédigé la documentation qui accompagne
+            chaque nouvelle fonctionnalité.
+          </p>
+          <p>
+            Avant l'informatique, j'ai fait de la vente, du service en
+            restauration, puis de l'animation — des expériences qui m'ont
+            donné les mêmes réflexes : écouter, reformuler un besoin, adapter
+            mon discours selon la personne en face.
+          </p>
+        </div>
+      </details>
+
+      <p class="accordion-label">À l’Inserm</p>
+
+      <details>
+        <summary>Pourquoi cette offre à l’Inserm</summary>
+        <div class="detail-body">
+          <p>
+            Les missions proposées rejoignent ce qui compte pour moi dans
+            l'informatique : comprendre un problème, accompagner son
+            utilisateur, qualifier ce qui relève d'un incident, résoudre ou
+            transmettre au bon niveau, puis documenter ce qui a été fait. La
+            prise en charge des demandes, l'assistance aux utilisateurs, la
+            gestion des postes et des comptes, l'administration courante,
+            l'automatisation et la rédaction de procédures forment un ensemble
+            concret et cohérent, dans lequel la technique reste directement
+            liée aux besoins des personnes qui l'utilisent.
+          </p>
+          <p>
+            L'Inserm représente par ailleurs un changement d'échelle important
+            par rapport à mes projets personnels : des équipes aux métiers
+            variés, des environnements Windows et Linux, des outils et des
+            services qui doivent rester disponibles, ainsi qu'un besoin réel
+            de coordination et de traçabilité. C'est précisément ce cadre que
+            je souhaite découvrir : un environnement où la fiabilité du
+            système d'information soutient directement le travail quotidien
+            des équipes.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ce que j'apporte, concrètement</summary>
+        <div class="detail-body">
+          <p>
+            Une vraie autonomie sur mes projets personnels — je suis habituée
+            à chercher, tester, documenter et itérer sans supervision. Un
+            réflexe de documentation déjà ancré : écrire une procédure claire
+            n'est jamais une perte de temps, c'est ce qui évite de refaire le
+            même diagnostic deux fois.
+          </p>
+          <p>
+            Ce socle continue de s'élargir à chaque projet — et une partie de
+            ce qu'il me reste à apprendre est justement propre à un contexte
+            professionnel que je n'ai pas encore connu : l'administration
+            d'un parc, les outils de ticketing, les procédures internes, la
+            virtualisation, la gestion des accès et la coordination avec des
+            équipes aux besoins différents. C'est ce cadre que je souhaite
+            découvrir et consolider au cours de mon alternance.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ── CARTE CONTACT ── -->
+    <div class="contact-card">
+      <div class="contact-card-inner">
+        <div class="contact-sign">Anaïs Mattle</div>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <a href="mailto:a.mattle@outlook.com">a.mattle@outlook.com</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <span>06 09 56 29 33</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>62500 Saint-Omer</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">🚆</span>
+            <span>Ligne SNCF Lille/Calais</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">🚗</span>
+            <span>Permis B – Véhicule personnel</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">💻</span>
+            <span>Distanciel possible</span>
+          </div>
+        </div>
+
+        <div class="school-blocks">
+          <div class="school-block">
+            <span class="school-name">🎓 My Digital School – Lille</span>
+            <div>🕔 3 jours / 2 jours</div>
+            <div>
+              <a
+                href="https://www.mydigitalschool.com/ecole-multimedia-lille"
+                target="_blank"
+                >Site de l'école</a
+              >
+            </div>
+            <div>
+              <a href="../assets/planning-mds.pdf" target="_blank"
+                >Voir le planning d'alternance</a
+              >
+            </div>
+          </div>
+
+          <div class="school-block">
+            <span class="school-name">🎓 Lycée Gaston Berger – Lille</span>
+            <div>🕔 1 semaine sur 2</div>
+            <div>
+              <a href="https://www.gastonberger.fr/" target="_blank"
+                >Site de l'école</a
+              >
+            </div>
+            <div>
+              <a href="../assets/planning-gb.pdf" target="_blank"
+                >Voir le planning d'alternance</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-github">
+          Code source de cette page :
+          <a
+            href="https://github.com/Evalexart/candidature-inserm"
+            target="_blank"
+            >github.com/Evalexart/candidature-inserm</a
+          >
+          <br />
+          Consulter mon CV :
+          <a href="cv.pdf" target="_blank">ouvrir dans le navigateur</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const btn = document.getElementById("themeBtn");
+      const body = document.body;
+      let dark = true;
+
+      btn.textContent = "☀️ Thème clair";
+
+      btn.addEventListener("click", () => {
+        dark = !dark;
+        body.className = dark ? "theme-dark" : "theme-light";
+        btn.textContent = dark ? "☀️ Thème clair" : "🌙 Thème sombre";
+      });
+    </script>
+  </body>
+</html>
